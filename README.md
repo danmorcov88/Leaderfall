@@ -54,24 +54,24 @@ Seven containers on one Compose network: three PostgreSQL nodes managed by Patro
 The table between the markers is rewritten by the nightly workflow from the last full run on a GitHub runner. The full HTML report with a timeline per scenario is at **https://danmorcov88.github.io/Leaderfall/**. Times in seconds; "reported" checks (split brain after a thaw, lost commits in the stale-optime scenario) are deliberately not enforced, and the runbook says why.
 
 <!-- results:start -->
-Last full run: 2026-12-24T10:09:07+00:00, 16/16 passed, on Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 (4 CPUs).
+Last full run: 2026-12-25T10:11:25+00:00, 16/16 passed, on Linux-7.0.0-1020-azure-x86_64-with-glibc2.39 (4 CPUs).
 
 | Scenario | Profile / sync | Result | Detection | RTO write | Commit stall | Lost acked | Unknown | Split brain | Fenced | Rejoin |
 |---|---|---|---|---|---|---|---|---|---|---|
-| `double-fault` | default / off | pass | 24.6 s | 27.0 s | 27.0 s | 0 | 0 | no | - | 2.2 s |
-| `etcd-one-member-loss` | default / off | pass | - | 0.0 s | 0.1 s | 0 | 0 | no | - | - |
-| `etcd-quorum-loss` | default / off | pass | - | 45.1 s | 25.6 s | 0 | 0 | no | 19.6 s | - |
-| `fast-profile-primary-sigkill` | fast / off | pass | 16.1 s | 18.1 s | 18.1 s | 0 | 0 | no | - | 2.1 s |
-| `haproxy-restart` | default / off | pass | - | 5.8 s | 0.8 s | 0 | 0 | no | - | - |
-| `lagging-replica-failover` | default / off | pass | - | 78.5 s | 65.3 s | 0 | 0 | no | - | 63.1 s |
-| `lagging-replica-stale-optime` | default / off | pass | 22.9 s | 25.9 s | 24.7 s | 5 | 0 | no | - | 0.0 s |
-| `planned-switchover` | default / off | pass | 7.1 s | 10.7 s | 5.0 s | 0 | 0 | no | - | - |
+| `double-fault` | default / off | pass | 21.6 s | 24.0 s | 24.0 s | 0 | 0 | no | - | 3.2 s |
+| `etcd-one-member-loss` | default / off | pass | - | 0.0 s | 0.0 s | 0 | 0 | no | - | - |
+| `etcd-quorum-loss` | default / off | pass | - | 42.5 s | 25.1 s | 0 | 0 | no | 17.6 s | - |
+| `fast-profile-primary-sigkill` | fast / off | pass | 16.1 s | 17.9 s | 17.9 s | 0 | 0 | no | - | 2.9 s |
+| `haproxy-restart` | default / off | pass | - | 5.5 s | 0.4 s | 0 | 0 | no | - | - |
+| `lagging-replica-failover` | default / off | pass | - | 74.6 s | 62.4 s | 0 | 0 | no | - | 62.9 s |
+| `lagging-replica-stale-optime` | default / off | pass | 26.6 s | 30.1 s | 29.9 s | 4 | 0 | no | - | 0.2 s |
+| `planned-switchover` | default / off | pass | 7.1 s | 9.2 s | 3.5 s | 0 | 0 | no | - | - |
 | `primary-clean-stop` | default / off | pass | 1.6 s | 5.3 s | 5.2 s | 0 | 0 | no | - | 1.6 s |
-| `primary-frozen` | default / off | pass | 22.6 s | 24.7 s | 24.7 s | 0 | 0 | yes | 35.1 s | 5.2 s |
-| `primary-partition` | default / off | pass | 30.6 s | 34.1 s | 34.0 s | 0 | 0 | no | 16.6 s | 13.3 s |
-| `primary-sigkill` | default / off | pass | 31.1 s | 34.4 s | 34.4 s | 0 | 0 | no | - | 2.4 s |
-| `replica-loss` | default / off | pass | - | 0.0 s | 0.0 s | 0 | 0 | no | - | 1.7 s |
-| `sync-mode-primary-sigkill` | default / on | pass | 26.2 s | 29.8 s | 29.8 s | 0 | 0 | no | - | 3.7 s |
+| `primary-frozen` | default / off | pass | 23.1 s | 26.5 s | 26.5 s | 0 | 0 | yes | 37.1 s | 5.4 s |
+| `primary-partition` | default / off | pass | 29.1 s | 32.5 s | 32.4 s | 0 | 0 | no | 14.1 s | 13.4 s |
+| `primary-sigkill` | default / off | pass | 31.1 s | 34.2 s | 34.2 s | 0 | 0 | no | - | 3.6 s |
+| `replica-loss` | default / off | pass | - | 0.0 s | 0.0 s | 0 | 0 | no | - | 2.2 s |
+| `sync-mode-primary-sigkill` | default / on | pass | 28.2 s | 32.1 s | 32.0 s | 0 | 0 | no | - | 3.3 s |
 | `sync-replica-loss-strict` | default / strict | pass | - | 0.0 s | 5.9 s | 0 | 0 | no | - | 2.2 s |
 | `sync-replica-loss` | default / on | pass | - | 0.0 s | 5.9 s | 0 | 0 | no | - | 2.2 s |
 <!-- results:end -->
